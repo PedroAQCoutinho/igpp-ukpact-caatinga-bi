@@ -7,9 +7,12 @@ const MAX_IMG = 5 * 1024 * 1024, MAX_AUD = 10 * 1024 * 1024; // mesmos limites d
 const b64 = blob => new Promise((ok, erro) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(',', 2)[1] || ''); r.onerror = () => erro(r.error); r.readAsDataURL(blob) });
 const toBlob = (cv, tipo, q) => new Promise(ok => cv.toBlob(ok, tipo, q));
 
-export async function initFeedback(visao) {
+// opc.api: rota do receptor (padrão 'api/feedback', relativa à página; o v2 em /v2/ usa '../api/feedback').
+// opc.aba: função que devolve o nome da tela (padrão: a aba selecionada).
+export async function initFeedback(visao, opc = {}) {
+  const API = opc.api || 'api/feedback';
   try {
-    const r = await fetch('api/feedback/saude', { cache: 'no-store' });
+    const r = await fetch(API + '/saude', { cache: 'no-store' });
     if (!r.ok || !(await r.json()).ok) return;
   } catch { return }
   const ov = $('fb-ov'), cv = $('fb-cv'), cx = cv.getContext('2d');
@@ -57,7 +60,7 @@ export async function initFeedback(visao) {
   $('fb-send').onclick = async () => {
     enviando = true; valid(); $('fb-msg').textContent = 'Enviando…';
     try {
-      const aba = document.querySelector('[role=tab][aria-selected=true]')?.textContent || '';
+      const aba = opc.aba ? opc.aba() : document.querySelector('[role=tab][aria-selected=true]')?.textContent || '';
       let v = null; try { v = visao() } catch { }
       const p = {
         categoria: $('fb-cat').value, nome: $('fb-nome').value.trim(), texto: $('fb-txt').value.trim(),
@@ -73,7 +76,7 @@ export async function initFeedback(visao) {
         if (audio.size > MAX_AUD) throw new Error('o áudio passa de 10 MB');
         p.audio_b64 = await b64(audio); p.audio_tipo = (audio.type || 'audio/webm').split(';')[0];
       }
-      const r = await fetch('api/feedback', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(p) });
+      const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(p) });
       const j = await r.json().catch(() => ({}));
       if (!r.ok || !j.ok) throw new Error(j.erro || `o servidor respondeu ${r.status}`);
       $('fb-msg').innerHTML = '<b>Recebido, obrigado!</b> A equipe do projeto vai ler o seu relato.';
