@@ -493,3 +493,39 @@ A aba APLs vira construtor, com passos coloridos (mapa à direita, posição apr
    - **cidades polo dos APLs** ◆, da coluna "Cidade Polo\*";
    - **cor dos pontos:** "Dentro / fora do APL" (padrão) ou "Classe A–D".
 3. **Cores dos municípios:** "Subgrupo (Setor Produtivo da planilha)", "APL" ou "Cor única". A legenda explica a coluna usada.
+
+## 22. BI v2: página única (aprovado por Pedro em 29/11/2026)
+
+**Referência visual:** `prototipo-v2/` (artifact "Protótipo BI Caatinga v2", versão 2.1) e `prototipo-v2/LEIAME.md`.
+
+- **Página única,** sem abas.
+- **Esquerda, construtor em 5 passos:**
+  1. recorte (Todos, condições ou escolher municípios);
+  2. filtros de imóvel (os da aba 4);
+  3. o que o mapa mostra:
+     - **Contínuo:** nº de imóveis e área potencialmente degradada com os filtros, ou qualquer variável numérica, com classificação e paleta;
+     - **Categórico: APLs:** árvore setor → APLs isolados com busca; cor por subgrupo (Setor Produtivo), APL ou única; só municípios do recorte;
+  4. hachura, com a conta recorte × hachura;
+  5. pontos:
+     - da mesma cadeia dos APLs (só no mapa de APLs);
+     - escolhidos por busca;
+     - cidades polo (só no mapa de APLs);
+     - cor "dentro/fora" (APLs: municípios dos APLs; contínuo: recorte) ou por classe A–D.
+- **Direita, painel fixo:**
+  - chips das condições;
+  - cards de imóveis com funil;
+  - cards de APL e pontos numa linha compacta (só com APL ou pontos);
+  - as duas barras por tipologia;
+  - mapa com legenda e dicionário dos pontos;
+  - conta da hachura;
+  - tabela de pontos recolhida ("Ver pontos no mapa").
+- **Saem:** as abas 1–3, o console SQL, a tabela tipologia × uso, a pizza, aridez × risco, as tabelas do Relatório 2 e o funil por condição.
+- **Ficam:**
+  - tema claro/escuro, layout centralizado, zoom e zoom out até o bioma, linhas de UF;
+  - os pop-ups "ⓘ Como foi classificado";
+  - o botão de feedback (a visão salva passa a ser a do construtor v2).
+- **Condições booleanas** ("Tem APL…?"), regra geral: escolher a variável já quer dizer "sim". Não aparece operador nem valor; o rótulo vira "Tem APL — apicultura?" e a etiqueta "…: sim".
+- **Como voltar atrás:**
+  - o v2 fica numa pasta própria (`v2/`), publicada em `/v2/` ao lado do v1;
+  - a raiz só passa a apontar para o v2 quando Pedro mandar;
+  - para reverter, `git revert` do PR.

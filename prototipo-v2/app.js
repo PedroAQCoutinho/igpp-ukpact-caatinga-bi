@@ -68,7 +68,7 @@ V.tem_apl={l:'Tem APL (Observatório 2022)',u:'1 = sim',g:'APL',f:r=>APL.length?
 for(const[k,l]of APLG)V['tem_apl_setor_'+k]={l:'Tem APL — '+l.toLowerCase(),u:'1 = sim',g:'APL',f:r=>APL.length?(aplOf(r.codmun).some(a=>a.s===k)?1:0):null};
 V.n_apls={l:'Nº de APLs no município',u:'n',g:'APL',f:r=>APL.length?aplOf(r.codmun).length:null};
 const varsOf=gs=>Object.keys(V).filter(k=>gs.includes(V[k].g));
-function varOptions(keys,sel){const gs=[...new Set(keys.map(k=>V[k].g))];return gs.map(g=>`<optgroup label="${g}">`+keys.filter(k=>V[k].g===g).map(k=>opt(k,V[k].l+' ('+V[k].u+')',k===sel)).join('')+'</optgroup>').join('')}
+function varOptions(keys,sel){const gs=[...new Set(keys.map(k=>V[k].g))];return gs.map(g=>`<optgroup label="${g}">`+keys.filter(k=>V[k].g===g).map(k=>opt(k,V[k].u==='1 = sim'?V[k].l+'?':V[k].l+' ('+V[k].u+')',k===sel)).join('')+'</optgroup>').join('')}
 function agOptions(sel,kind){const ks=Object.keys(AG).filter(k=>kind==='cr'?k!=='nao_classificado':kind==='pr'?k!=='base_forrageira':k!=='nao_classificado'&&k!=='base_forrageira');return opt('','Todos',!sel)+ks.map(k=>opt(k,AG[k],k===sel)).join('')}
 
 // ---------- imóveis (simulados) ----------
@@ -137,13 +137,13 @@ function MunPicker(el,onChange){const picked=new Set();let qq='';
  draw();return{get:()=>picked,set(a){picked.clear();a.forEach(c=>picked.add(c));draw()},json:()=>[...picked]}}
 function FilterList(el,keys,onChange,title,single){
  let rows=[];
- const rowHTML=(f,i)=>{const v=V[f.v];return `<div class="fr" data-i="${i}"><select data-k="v">${varOptions(keys,f.v)}</select>${v.ag?`<select data-k="ag" aria-label="Agrupamento">${agOptions(f.ag,v.ag)}</select>`:''}<select data-k="op">${Object.entries(OPS).map(([k,l])=>opt(k,l,k===f.op)).join('')}</select><input type="number" data-k="x" value="${f.x??''}" step="any"><span class="u">${esc(v.u)}</span>${single?'':`<button class="x" data-rm="${i}" aria-label="Remover condição">×</button>`}<span class="imp" data-imp></span></div>`};
+ const rowHTML=(f,i)=>{const v=V[f.v];return `<div class="fr" data-i="${i}"><select data-k="v">${varOptions(keys,f.v)}</select>${v.ag?`<select data-k="ag" aria-label="Agrupamento">${agOptions(f.ag,v.ag)}</select>`:''}${v.u==='1 = sim'?'<span class="u bin">sim</span>':`<select data-k="op">${Object.entries(OPS).map(([k,l])=>opt(k,l,k===f.op)).join('')}</select><input type="number" data-k="x" value="${f.x??''}" step="any"><span class="u">${esc(v.u)}</span>`}${single?'':`<button class="x" data-rm="${i}" aria-label="Remover condição">×</button>`}<span class="imp" data-imp></span></div>`};
  const draw=()=>{el.innerHTML=(title?`<div class="hint">${title}</div>`:'')+rows.map(rowHTML).join('')+(single?'':'<div><button class="btn add" data-add>+ Adicionar condição</button></div>')};
  const api={on:!single,get:()=>!api.on?[]:rows.filter(f=>f.x!==''&&f.x!=null&&isFinite(f.x)),
   set(r){rows=r;draw()},rows:()=>rows,remove(i){rows.splice(i,1);draw();onChange()},impact(fn){el.querySelectorAll('[data-i]').forEach(d=>{const f=rows[+d.dataset.i],t=d.querySelector('[data-imp]');if(t)t.textContent=f&&f.x!=null&&f.x!==''&&isFinite(f.x)?fn(f):''})},json:()=>api.get().map(f=>({variavel:f.v,agrupamento:f.ag||null,op:f.op,valor:f.x,unidade:V[f.v].u}))};
- el.addEventListener('click',e=>{if(e.target.dataset.add!=null){rows.push({v:keys[0],ag:'',op:'>',x:null});draw()}else if(e.target.dataset.rm!=null){rows.splice(+e.target.dataset.rm,1);draw();onChange()}});
+ el.addEventListener('click',e=>{if(e.target.dataset.add!=null){const v0=keys[0];rows.push(V[v0].u==='1 = sim'?{v:v0,ag:'',op:'>=',x:1}:{v:v0,ag:'',op:'>',x:null});draw()}else if(e.target.dataset.rm!=null){rows.splice(+e.target.dataset.rm,1);draw();onChange()}});
  el.addEventListener('change',e=>{const d=e.target.closest('[data-i]');if(!d)return;const f=rows[+d.dataset.i],k=e.target.dataset.k;
-  if(k==='v'){f.v=e.target.value;f.ag='';draw()}else if(k==='ag')f.ag=e.target.value;else if(k==='op')f.op=e.target.value;onChange()});
+  if(k==='v'){f.v=e.target.value;f.ag='';if(V[f.v].u==='1 = sim'){f.op='>=';f.x=1}else if(f.x===1&&f.op==='>='){f.x=null;f.op='>'}draw()}else if(k==='ag')f.ag=e.target.value;else if(k==='op')f.op=e.target.value;onChange()});
  el.addEventListener('input',e=>{if(e.target.dataset.k!=='x')return;const d=e.target.closest('[data-i]');rows[+d.dataset.i].x=e.target.value===''?null:+e.target.value;onChange()});
  draw();return api;
 }
