@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Publica o BI na VM Oracle (site estático servido pelo Caddy da VM, com senha).
 # Uso: scripts/publicar_vm.sh            (envia os arquivos e testa)
+#      COM_V2=1 scripts/publicar_vm.sh   (inclui o BI v2 em /v2/; só quando Pedro mandar, ver deploy/v2.md)
 # Para trocar o domínio: mude BI_HOST aqui E no environment do caddy (~/caddy/docker-compose.yml na VM).
 # Ver meu-contexto/infra/vm-oracle.md, seção "BI Caatinga".
 set -euo pipefail
@@ -15,7 +16,7 @@ python3 scripts/checar_dados.py
 
 # Só o que o navegador usa. Nada de prototipo/ (imoveis_simulados.json), data/raw, scripts, extract ou .git.
 LISTA=$(mktemp)
-{ echo index.html; find js vendor assets -type f; ls data/*.parquet data/*.csv data/malha_municipios.json data/manifest.json; echo data/local/imoveis.parquet; } > "$LISTA"
+{ echo index.html; find js vendor assets -type f; [ "${COM_V2:-0}" = 1 ] && find v2 -type f; ls data/*.parquet data/*.csv data/malha_municipios.json data/manifest.json; echo data/local/imoveis.parquet; } > "$LISTA"
 grep -q prototipo "$LISTA" && { echo "prototipo/ não pode ser publicado"; exit 1; }
 
 # Cópia de trabalho com versões .gz (o Caddy serve com "precompressed gzip"; nada é comprimido na VM)

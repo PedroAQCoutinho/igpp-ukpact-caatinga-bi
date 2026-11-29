@@ -529,3 +529,7 @@ A aba APLs vira construtor, com passos coloridos (mapa à direita, posição apr
   - o v2 fica numa pasta própria (`v2/`), publicada em `/v2/` ao lado do v1;
   - a raiz só passa a apontar para o v2 quando Pedro mandar;
   - para reverter, `git revert` do PR.
+- **Implementação (29/11/2026, issue #5):** `v2/index.html` + `v2/js/app.js`, reaproveitando `data/`, `vendor/`, `assets/` e `js/db.js`, `js/geo.js`, `js/feedback.js` (ganhou um parâmetro opcional com a rota do feedback, sem mudar o v1) e `js/tema.js`. Teste: `scripts/testar_v2.py` (Chrome headless, dados reais). Publicação: `deploy/v2.md` (`COM_V2=1 scripts/publicar_vm.sh`, só quando Pedro mandar). Diferenças em relação ao protótipo v2.1, para Pedro avaliar:
+  - a variável do mapa contínuo com agrupamento (VBP, crédito, participações) ganhou o seletor de agrupamento ao lado, como nas abas 1 e 2 do v1; sem ele, as participações ficavam sem dado;
+  - a cidade polo é casada no navegador por UF + nome sem acento (119 de 142 APLs); o card do APL avisa quantos APLs marcados ficaram sem polo reconhecido ou com polo fora do recorte;
+  - o dicionário dos pontos mostra quantos locais há em cada cor.

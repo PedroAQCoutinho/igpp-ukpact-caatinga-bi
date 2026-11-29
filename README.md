@@ -20,9 +20,15 @@ Não abra o `index.html` com dois cliques: o navegador bloqueia o DuckDB em `fil
 
 Para ver só o protótipo: `cd prototipo && python3 -m http.server 8001` e abra `http://localhost:8001`.
 
+### BI v2 (página única, especificação 22)
+
+Com o mesmo `./run.sh`, abra `http://localhost:8000/v2/`. O v2 fica em `v2/` (`v2/index.html` + `v2/js/app.js`) e reaproveita `data/`, `vendor/`, `assets/` e a camada de dados do v1 (`js/db.js`, `js/geo.js`, `js/feedback.js`, `js/tema.js`). O v1 (raiz) continua igual.
+
+Teste no Chrome headless, com os dados reais (precisa de `data/local/imoveis.parquet`): `python3 scripts/testar_v2.py`. Ele percorre modo contínuo e APLs, troca de UF, hachura, pontos, booleanas, zoom, tema escuro e 1280/1550/1920 px, falha com qualquer erro de JS e confere que o v1 continua abrindo. As capturas ficam em `data/local/teste_v2/` (fora do git).
+
 ## Versão publicada (equipe)
 
-https://bi-caatinga.quilici-coutinho.com.br (usuário e senha com Pedro; reserva por alguns dias: https://bi.147-15-67-178.sslip.io). Para atualizar: `scripts/publicar_vm.sh`. Configuração do servidor em `deploy/` e em `meu-contexto/infra/vm-oracle.md`.
+https://bi-caatinga.quilici-coutinho.com.br (usuário e senha com Pedro; reserva por alguns dias: https://bi.147-15-67-178.sslip.io). Para atualizar: `scripts/publicar_vm.sh` (o v2 só vai junto com `COM_V2=1`; ver [deploy/v2.md](deploy/v2.md)). Configuração do servidor em `deploy/` e em `meu-contexto/infra/vm-oracle.md`.
 
 ## Feedback
 
