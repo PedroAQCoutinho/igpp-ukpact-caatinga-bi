@@ -8,6 +8,9 @@ Cada item é escrito depois da aprovação de Pedro e liga para as issues atendi
 - **O que mudou:** agora dá para … (aba X). Pedido em #12.
 -->
 
+## 2026-12-16
+- **O que mudou:** agora dá para ver a inadimplência do crédito rural nos imóveis do CAR da Caatinga separada em Pronaf B, demais Pronaf e fora do Pronaf, só com contratos de 2019 a 2024, por contrato e por imóvel ([análise](analises/2026-12-inadimplencia-pronaf-caatinga.md)). Não muda o BI; é material para o Relatório 2. Pedido em #7.
+
 ## 2026-11-26
 - **Pontos das entrevistas com busca:** em todos os mapas, o botão dos arranjos abre uma lista com busca ("mel", "SAF"…) para escolher um ou mais pontos. A escolha vale para todos os mapas.
 - **Composição da seleção (aba 4):** ao lado do mapa, duas barras mostram como os imóveis e a área potencialmente degradada se dividem por tipologia e pelos três agrupamentos. Passando o mouse aparecem a área média e a degradada média.
